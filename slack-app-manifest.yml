@@ -1,0 +1,36 @@
+display_information:
+  name: SSTP Photo Archive
+  description: Archives images from Slack channels to Google Drive or Google Photos
+  background_color: "#1a2332"
+
+features:
+  bot_user:
+    display_name: Photo Archive
+    always_online: false
+  slash_commands:
+    - command: /archive-photos
+      description: Archive all images in this channel to Google storage
+      usage_hint: "[dry-run]"
+      should_escape: false
+
+oauth_config:
+  scopes:
+    bot:
+      - channels:history
+      - channels:read
+      - files:read
+      - chat:write
+      - commands
+      - groups:history
+      - groups:read
+      - app_mentions:read
+
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false
